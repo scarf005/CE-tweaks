@@ -12,6 +12,7 @@ RimWorld 1.7
   AP-HE ammunition
 - blast propagation carries the excess explosion or overpressure damage of a
   destroyed body part to its parent part
+- idle colonists automatically reload their weapons after higher-priority work
 
 Overpressure and autocannon explosions are disabled by default.
 

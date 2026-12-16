@@ -1,4 +1,5 @@
 #load "../Source/CEOverPressure/PressureModel.fs"
+#load "../Source/CEOverPressure/IdleReloadPriority.fs"
 
 open System
 open System.Globalization
@@ -78,3 +79,12 @@ assertNear
 
 assertNear 0.5f (PressureModel.pressureRangeCells belowMinimumPressure) 0.0001f "unclamped pressure scan range"
 assertNear 0.0f (PressureModel.peakPressureKPa preparedPressure Single.MaxValue) 0.0f "non-negative far pressure"
+
+let assertEqual expected actual message =
+    if expected <> actual then
+        failwithf "%s: expected %A, got %A" message expected actual
+
+assertEqual 2.0f (IdleReloadPriority.choose true false 9.1f 2.0f) "idle reload uses idle priority"
+assertEqual 0.0f (IdleReloadPriority.choose true true 9.1f 2.0f) "drafted pawns do not reload while idle"
+assertEqual 0.0f (IdleReloadPriority.choose false false 9.1f 2.0f) "disabled idle reloading issues no reload job"
+assertEqual 0.0f (IdleReloadPriority.choose true false 0.0f 2.0f) "ineligible weapons do not receive a reload priority"
