@@ -31,5 +31,5 @@
     <li>scarf.fsharp.core</li>
     <li>CETeam.CombatExtended</li>
   </loadAfter>
-  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions.</description>
+  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions, blast propagation.</description>
 </ModMetaData>
