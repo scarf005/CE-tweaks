@@ -34,5 +34,5 @@
   <incompatibleWith>
     <li>Stoneman.CombatExtendedInfiniteAmmo</li>
   </incompatibleWith>
-  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions, blast propagation, and idle weapon reloading, plus infinite ammo.</description>
+  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions, blast propagation, and idle weapon reloading, plus infinite ammo and CIWS ground fire.</description>
 </ModMetaData>

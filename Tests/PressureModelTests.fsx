@@ -1,5 +1,6 @@
 #load "../Source/CEOverPressure/PressureModel.fs"
 #load "../Source/CEOverPressure/IdleReloadPriority.fs"
+#load "../Source/CEOverPressure/CiwsGroundFallbackRules.fs"
 
 open System
 open System.Globalization
@@ -88,3 +89,69 @@ assertEqual 2.0f (IdleReloadPriority.choose true false 9.1f 2.0f) "idle reload u
 assertEqual 0.0f (IdleReloadPriority.choose true true 9.1f 2.0f) "drafted pawns do not reload while idle"
 assertEqual 0.0f (IdleReloadPriority.choose false false 9.1f 2.0f) "disabled idle reloading issues no reload job"
 assertEqual 0.0f (IdleReloadPriority.choose true false 0.0f 2.0f) "ineligible weapons do not receive a reload priority"
+
+let private isCiwsVerb verb = verb = "CIWS"
+
+assertEqual false (CiwsGroundFallbackRules.needsGroundVerb isCiwsVerb []) "a gun without verbs gets no ground verb"
+
+assertEqual
+    true
+    (CiwsGroundFallbackRules.needsGroundVerb isCiwsVerb [ "CIWS"; "CIWS" ])
+    "a CIWS-only gun gets a ground verb"
+
+assertEqual
+    false
+    (CiwsGroundFallbackRules.needsGroundVerb isCiwsVerb [ "Shoot"; "CIWS" ])
+    "a gun with its own ground verb gets no extra verb"
+
+assertEqual
+    true
+    (CiwsGroundFallbackRules.servesTurret true true true)
+    "a player turret fires at ground targets when the fallback is limited to the player faction"
+
+assertEqual
+    false
+    (CiwsGroundFallbackRules.servesTurret true true false)
+    "a non-player turret keeps to anti-air when the fallback is limited to the player faction"
+
+assertEqual
+    true
+    (CiwsGroundFallbackRules.servesTurret true false false)
+    "a non-player turret fires at ground targets when the fallback serves every faction"
+
+assertEqual false (CiwsGroundFallbackRules.servesTurret false false true) "the disabled fallback serves no turret"
+
+let private enabled () = true
+let private disabled () = false
+
+assertEqual
+    true
+    (CiwsGroundFallbackRules.usesGroundVerb false true enabled)
+    "an idle CIWS verb without an aerial target yields to the ground verb"
+
+assertEqual false (CiwsGroundFallbackRules.usesGroundVerb true true enabled) "an aerial target keeps the CIWS verb"
+assertEqual false (CiwsGroundFallbackRules.usesGroundVerb false false enabled) "a bursting CIWS verb finishes its burst"
+
+assertEqual
+    false
+    (CiwsGroundFallbackRules.usesGroundVerb false true disabled)
+    "the disabled fallback keeps the CIWS verb"
+
+let private missedShots penalty =
+    let rolls = 1000
+
+    Seq.init rolls (fun index -> (float32 index + 0.5f) / float32 rolls)
+    |> Seq.filter (CiwsGroundFallbackRules.missesIntendedTarget penalty)
+    |> Seq.length
+
+assertEqual 0 (missedShots 0.0f) "no penalty keeps every hit chance"
+assertEqual 250 (missedShots 0.25f) "a 25% penalty leaves 75% of hits"
+assertEqual 500 (missedShots 0.5f) "the default 50% penalty halves hits"
+assertEqual 1000 (missedShots 1.0f) "a full penalty removes every hit on the target"
+assertEqual false (CiwsGroundFallbackRules.missesIntendedTarget 0.0f 0.0f) "no penalty never misses the lowest roll"
+assertEqual false (CiwsGroundFallbackRules.missesIntendedTarget 0.5f 0.5f) "a roll equal to the penalty hits"
+
+assertEqual
+    true
+    (CiwsGroundFallbackRules.missesIntendedTarget 1.0f 0.99999994f)
+    "a full penalty misses the highest roll"
