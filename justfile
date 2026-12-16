@@ -6,24 +6,32 @@ mod_directory := "CE-tweaks"
 
 # Run overpressure and generator tests
 test:
-    mise exec dotnet@8.0.422 -- dotnet fsi Tests/PressureModelTests.fsx
+    mise exec dotnet@10.0.301 -- dotnet fsi Tests/PressureModelTests.fsx
     deno test --allow-read scripts
+
+# Benchmark prepared pressure evaluation against the previous per-pawn calculation
+bench:
+    DOTNET_TieredCompilation=0 mise exec dotnet@10.0.301 -- dotnet fsi --optimize+ Benchmarks/PressureModelBenchmarks.fsx
 
 # Format F# and Deno sources with their tracked configuration
 fmt:
-    mise exec dotnet@8.0.422 -- dotnet tool restore
-    mise exec dotnet@8.0.422 -- dotnet tool run fantomas Source/CEOverPressure Tests
+    mise exec dotnet@10.0.301 -- dotnet tool restore
+    mise exec dotnet@10.0.301 -- dotnet tool run fantomas Source/CEOverPressure Tests Benchmarks
     deno fmt
 
-# Build the assembly and regenerate autocannon runtime patches
+# Check the generator and regenerate autocannon runtime patches and docs
 generate:
     deno check scripts/autocannon_patch.ts scripts/calculate_radius.ts scripts/ce_ammo.ts scripts/generate.ts
     deno test --allow-read scripts
     deno run --allow-read=.,"${COMBAT_EXTENDED_DIR}" --allow-write=. --allow-run=magick scripts/generate.ts "${COMBAT_EXTENDED_DIR}"
     deno fmt Patches/AutocannonExplosions.xml docs/AutocannonExplosions.md
 
-build: generate
-    mise exec dotnet@8.0.422 -- dotnet build Source/CEOverPressure/CEOverPressure.fsproj -c Release
+# Regenerate patches and build the RimWorld 1.7 assembly
+build: generate build-17
+
+# Build the RimWorld 1.7 assembly
+build-17:
+    mise exec dotnet@10.0.301 -- dotnet build Source/CEOverPressure/CEOverPressure.fsproj -c Release
 
 # Build and install only the runtime mod tree locally
 install: build
@@ -38,8 +46,8 @@ install: build
     staging="$(mktemp -d)"
     trap 'rm -rf "$staging"' EXIT
     rsync --archive About Defs Languages Patches LoadFolders.xml "$staging/"
-    mkdir -p "$staging/1.6/Assemblies"
-    rsync --archive 1.6/Assemblies/CETweaks.dll "$staging/1.6/Assemblies/"
+    mkdir -p "$staging/1.7/Assemblies"
+    rsync --archive 1.7/Assemblies/CETweaks.dll "$staging/1.7/Assemblies/"
     mkdir -p "$destination"
     rsync --archive --delete "$staging/" "$destination/"
     printf 'Installed {{mod_directory}} to %s\n' "$destination"
@@ -53,14 +61,14 @@ enable: install
     from pathlib import Path
 
     if subprocess.run(
-        ["pgrep", "-x", "RimWorldLinux"],
+        ["pgrep", "-x", "RimWorldLinux|RimWorld"],
         check=False,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     ).returncode == 0:
         raise SystemExit("Close RimWorld before enabling the mod.")
 
-    package_id = (ET.parse("About/About.xml").getroot().findtext("packageId") or "").strip()
+    package_id = (ET.parse("About/About.xml").getroot().findtext("packageId") or "").strip().lower()
     if not package_id:
         raise SystemExit("About/About.xml has no packageId.")
 
@@ -70,7 +78,7 @@ enable: install
     if active_mods is None:
         raise SystemExit(f"{config_path} has no activeMods element.")
 
-    if package_id in ((node.text or "").strip() for node in active_mods.findall("li")):
+    if package_id in ((node.text or "").strip().lower() for node in active_mods.findall("li")):
         print(f"{package_id} is already enabled.")
         raise SystemExit(0)
 
