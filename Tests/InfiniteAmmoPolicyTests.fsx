@@ -87,6 +87,56 @@ assertEqual
     (InfiniteAmmoPolicy.defaultIndex 3 (fun index -> index >= 1))
     "default is the first matching ammo"
 
+assertEqual
+    0
+    (InfiniteAmmoPolicy.minimumGraphicIndex AmmoStackGraphic.SingleRound 3)
+    "single round keeps the smallest graphic"
+
+assertEqual 1 (InfiniteAmmoPolicy.minimumGraphicIndex AmmoStackGraphic.Magazine 3) "magazine uses the second graphic"
+
+assertEqual
+    0
+    (InfiniteAmmoPolicy.minimumGraphicIndex AmmoStackGraphic.Magazine 1)
+    "magazine falls back to the only graphic"
+
+assertEqual 2 (InfiniteAmmoPolicy.minimumGraphicIndex AmmoStackGraphic.FullBox 3) "full box uses the largest graphic"
+
+assertEqual 50.0f (InfiniteAmmoPolicy.scaledIngredientCount 10.0f 5.0f) "ingredient count scales by the multiplier"
+assertEqual 3.0f (InfiniteAmmoPolicy.scaledIngredientCount 2.5f 1.5f) "scaled ingredient count rounds down"
+assertEqual 1.0f (InfiniteAmmoPolicy.scaledIngredientCount 0.1f 5.0f) "a scaled ingredient never becomes free"
+assertEqual 0.0f (InfiniteAmmoPolicy.scaledIngredientCount 0.0f 5.0f) "an absent ingredient stays absent"
+
+let rewrite text count =
+    InfiniteAmmoPolicy.rewriteProductCount text count
+
+assertEqual
+    "make .500 S&W Magnum (FMJ) cartridge x1"
+    (rewrite "make .500 S&W Magnum (FMJ) cartridge x500" 500)
+    "label count changes without touching the .500 caliber"
+
+assertEqual
+    "Craft 1 .500 S&W Magnum (FMJ) cartridges."
+    (rewrite "Craft 500 .500 S&W Magnum (FMJ) cartridges." 500)
+    "description count changes without touching the .500 caliber"
+
+assertEqual
+    "make 5.56x45mm NATO (FMJ) cartridge x1"
+    (rewrite "make 5.56x45mm NATO (FMJ) cartridge x200" 200)
+    "caliber dimensions stay intact"
+
+assertEqual
+    "make 7.62x51mm cartridge x5000"
+    (rewrite "make 7.62x51mm cartridge x5000" 500)
+    "a longer number is not the product count"
+
+assertEqual
+    "5.56x45mm NATO 탄약 1발 제작"
+    (rewrite "5.56x45mm NATO 탄약 500발 제작" 500)
+    "a count followed by a counter word changes"
+
+assertEqual "make arrow x1" (rewrite "make arrow x1" 1) "a single product stays unchanged"
+assertEqual null (rewrite null 500) "a missing description stays missing"
+
 for shells in 0..30 do
     for real in 0..30 do
         assertEqual

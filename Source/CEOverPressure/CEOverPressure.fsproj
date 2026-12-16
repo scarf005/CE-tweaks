@@ -24,6 +24,7 @@
     <Compile Include="IdleReloadPriority.fs" />
     <Compile Include="IdleReload.fs" />
     <Compile Include="InfiniteAmmo.fs" />
+    <Compile Include="AmmoBalance.fs" />
     <Compile Include="VehicleTurretAmmo.fs" />
     <Compile Include="DamageWorkers.fs" />
     <Compile Include="Overpressure.fs" />

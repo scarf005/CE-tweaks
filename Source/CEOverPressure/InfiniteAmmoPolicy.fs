@@ -1,5 +1,7 @@
 namespace CEOverPressure
 
+open System.Text.RegularExpressions
+
 /// How infinite ammo treats reloading and magazines.
 type InfiniteAmmoMode =
     /// Reloading consumes no ammo once one compatible round is available.
@@ -8,6 +10,17 @@ type InfiniteAmmoMode =
     | InfiniteDefaultReserve = 1
     /// A loaded magazine never depletes.
     | InfiniteMagazine = 2
+
+/// The smallest stack graphic drawn for limited ammo stacks.
+type AmmoStackGraphic =
+    | SingleRound = 0
+    | Magazine = 1
+    | FullBox = 2
+
+/// How the ammo stack limit treats ammo that projectiles leave behind, such as arrows.
+type RecoverableAmmoHandling =
+    | KeepStackLimit = 0
+    | DisableRecovery = 1
 
 module internal InfiniteAmmoPolicy =
     let consumesShot mode magazineCount = mode <> InfiniteAmmoMode.InfiniteMagazine || magazineCount <= 0
@@ -47,3 +60,20 @@ module internal InfiniteAmmoPolicy =
                 index <- index + 1
 
             ValueSome(if index < count then index else 0)
+
+    let minimumGraphicIndex choice graphicCount =
+        match choice with
+        | AmmoStackGraphic.FullBox -> graphicCount - 1
+        | AmmoStackGraphic.Magazine -> min 1 (graphicCount - 1)
+        | _ -> 0
+
+    let scaledIngredientCount (baseCount: float32) multiplier = if baseCount <= 0.0f then baseCount else max 1.0f (floor (baseCount * multiplier))
+
+    /// Rewrites a recipe's product count to 1 without touching calibers such as 5.56x45mm or .500.
+    let rewriteProductCount (text: string | null) productCount : string | null =
+        match text with
+        | NonNull text when productCount <> 1 -> Regex.Replace(text, $@"(?<![\d.,])%d{productCount}(?!\d|[.,]\d)", "1")
+        | _ -> text
+
+    let traderCountRange = struct (1, 3)
+    let traderThingDefCountRange = struct (1, 2)

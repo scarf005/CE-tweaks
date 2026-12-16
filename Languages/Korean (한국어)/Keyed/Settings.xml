@@ -21,6 +21,21 @@
   <CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>플레이어의 폰, 포탑, 차량만 무한 탄약과 수류탄을 사용합니다. 다른 세력은 평소처럼 탄약을 소모합니다.</CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>
   <CE_Tweaks_EnableInfiniteGrenades_Label>무한 수류탄과 투척 무기</CE_Tweaks_EnableInfiniteGrenades_Label>
   <CE_Tweaks_EnableInfiniteGrenades_Tooltip>수류탄, 투척 무기, 일회용 무기를 사용해도 사라지지 않습니다.</CE_Tweaks_EnableInfiniteGrenades_Tooltip>
+  <CE_Tweaks_EnableAmmoBalancing_Label>탄약 균형 조정</CE_Tweaks_EnableAmmoBalancing_Label>
+  <CE_Tweaks_EnableAmmoBalancing_Tooltip>탄약 제조법은 더 높은 비용으로 한 발씩 만들고, 상인은 더 적은 종류의 탄약을 몇 발씩만 팝니다. 설정 창을 닫으면 적용되며, 이미 와 있는 상인의 재고는 그대로입니다.</CE_Tweaks_EnableAmmoBalancing_Tooltip>
+  <CE_Tweaks_LimitAmmoStacks_Label>탄약 묶음을 한 발로 제한</CE_Tweaks_LimitAmmoStacks_Label>
+  <CE_Tweaks_LimitAmmoStacks_Tooltip>탄약 묶음은 한 발만 담습니다. 시작 물품과 플레이어 폰의 탄약은 종류마다 한 발로 줄고, 다른 세력의 폰은 맵마다 탄약 종류별로 한 발만 떨어뜨립니다. 기존의 더 큰 묶음은 불러오기처럼 다음에 생성될 때 한 발로 줄어듭니다.</CE_Tweaks_LimitAmmoStacks_Tooltip>
+  <CE_Tweaks_AmmoStackGraphic_Label>최소 탄약 그래픽</CE_Tweaks_AmmoStackGraphic_Label>
+  <CE_Tweaks_AmmoStackGraphic_Tooltip>한 발짜리 탄약 묶음에 그릴 가장 작은 묶음 그래픽입니다.</CE_Tweaks_AmmoStackGraphic_Tooltip>
+  <CE_Tweaks_AmmoStackGraphic_SingleRound_Label>한 발</CE_Tweaks_AmmoStackGraphic_SingleRound_Label>
+  <CE_Tweaks_AmmoStackGraphic_Magazine_Label>탄창</CE_Tweaks_AmmoStackGraphic_Magazine_Label>
+  <CE_Tweaks_AmmoStackGraphic_FullBox_Label>가득 찬 상자</CE_Tweaks_AmmoStackGraphic_FullBox_Label>
+  <CE_Tweaks_RecoverableAmmo_KeepStackLimit_Label>회수 가능한 탄약은 묶음 한도 유지</CE_Tweaks_RecoverableAmmo_KeepStackLimit_Label>
+  <CE_Tweaks_RecoverableAmmo_KeepStackLimit_Tooltip>화살처럼 발사체가 남기는 탄약은 원래 묶음 한도를 유지하고 계속 회수할 수 있습니다.</CE_Tweaks_RecoverableAmmo_KeepStackLimit_Tooltip>
+  <CE_Tweaks_RecoverableAmmo_DisableRecovery_Label>탄약 회수 비활성화</CE_Tweaks_RecoverableAmmo_DisableRecovery_Label>
+  <CE_Tweaks_RecoverableAmmo_DisableRecovery_Tooltip>다른 세력의 화살과 볼트를 포함해 발사체가 회수할 수 있는 탄약을 남기지 않으며, 모든 탄약을 한 발로 제한합니다.</CE_Tweaks_RecoverableAmmo_DisableRecovery_Tooltip>
+  <CE_Tweaks_AmmoRecipeCostMultiplier_Label>탄약 제조 비용: x{MULTIPLIER}</CE_Tweaks_AmmoRecipeCostMultiplier_Label>
+  <CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>한 발을 만드는 데 원래 제조법 한 묶음의 재료와 작업량에 이 배수를 곱한 만큼이 듭니다.</CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>
   <CE_Tweaks_InfiniteAmmo_DebugReloaded>총기 {GUNS}정, 포탑 {TURRETS}기, 박격포 {MORTARS}기를 재장전했습니다.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
   <CE_Tweaks_EnableLogging_Label>디버그 기록 활성화</CE_Tweaks_EnableLogging_Label>
   <CE_Tweaks_EnableLogging_Tooltip>폭압과 무한 탄약 이벤트를 콘솔에 기록합니다.</CE_Tweaks_EnableLogging_Tooltip>
