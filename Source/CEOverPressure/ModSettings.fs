@@ -21,6 +21,9 @@ type CEOverPressureSettings() =
     member val AmmoStackGraphic = AmmoStackGraphic.Magazine with get, set
     member val RecoverableAmmoHandling = RecoverableAmmoHandling.KeepStackLimit with get, set
     member val AmmoRecipeCostMultiplier = 5.0f with get, set
+    member val EnableCiwsGroundFallback = false with get, set
+    member val CiwsGroundFallbackPlayerOnly = true with get, set
+    member val CiwsGroundAccuracyPenalty = 0.5f with get, set
     member val EnableLogging = false with get, set
 
     /// Ammo balancing is part of the infinite ammo feature, so the master toggle gates it.
@@ -47,6 +50,9 @@ type CEOverPressureSettings() =
         this.AmmoStackGraphic <- look ("ammoStackGraphic", AmmoStackGraphic.Magazine) this.AmmoStackGraphic
         this.RecoverableAmmoHandling <- look ("recoverableAmmoHandling", RecoverableAmmoHandling.KeepStackLimit) this.RecoverableAmmoHandling
         this.AmmoRecipeCostMultiplier <- look ("ammoRecipeCostMultiplier", 5.0f) this.AmmoRecipeCostMultiplier
+        this.EnableCiwsGroundFallback <- look ("enableCiwsGroundFallback", false) this.EnableCiwsGroundFallback
+        this.CiwsGroundFallbackPlayerOnly <- look ("ciwsGroundFallbackPlayerOnly", true) this.CiwsGroundFallbackPlayerOnly
+        this.CiwsGroundAccuracyPenalty <- look ("ciwsGroundAccuracyPenalty", 0.5f) this.CiwsGroundAccuracyPenalty
         this.EnableLogging <- look ("enableLogging", false) this.EnableLogging
 
 type CEOverPressureMod(contents: ModContentPack) as this =
@@ -167,6 +173,21 @@ type CEOverPressureMod(contents: ModContentPack) as this =
                         if rounded <> settings.AmmoRecipeCostMultiplier then
                             settings.AmmoRecipeCostMultiplier <- rounded
                             changed.Value <- true))
+        toggle "EnableCiwsGroundFallback" settings.EnableCiwsGroundFallback (fun value -> settings.EnableCiwsGroundFallback <- value)
+
+        if settings.EnableCiwsGroundFallback then
+            indented (fun () ->
+                toggle "CiwsGroundFallbackPlayerOnly" settings.CiwsGroundFallbackPlayerOnly (fun value -> settings.CiwsGroundFallbackPlayerOnly <- value)
+
+                let penalty = settings.CiwsGroundAccuracyPenalty
+                let penaltyLabel = "CE_Tweaks_CiwsGroundAccuracyPenalty_Label".Translate(penalty.ToStringPercent().Named("PENALTY")).ToString()
+                let penaltyTooltip = "CE_Tweaks_CiwsGroundAccuracyPenalty_Tooltip".Translate().ToString()
+                let selectedPenalty = GenMath.RoundTo(listing.SliderLabeled(penaltyLabel, penalty, 0.0f, 1.0f, tooltip = penaltyTooltip), 0.05f)
+
+                if selectedPenalty <> penalty then
+                    settings.CiwsGroundAccuracyPenalty <- selectedPenalty
+                    changed.Value <- true)
+
         toggle "EnableLogging" settings.EnableLogging (fun value -> settings.EnableLogging <- value)
 
         if changed.Value then

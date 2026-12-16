@@ -37,6 +37,12 @@
   <CE_Tweaks_AmmoRecipeCostMultiplier_Label>탄약 제조 비용: x{MULTIPLIER}</CE_Tweaks_AmmoRecipeCostMultiplier_Label>
   <CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>한 발을 만드는 데 원래 제조법 한 묶음의 재료와 작업량에 이 배수를 곱한 만큼이 듭니다.</CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>
   <CE_Tweaks_InfiniteAmmo_DebugReloaded>총기 {GUNS}정, 포탑 {TURRETS}기, 박격포 {MORTARS}기를 재장전했습니다.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
+  <CE_Tweaks_EnableCiwsGroundFallback_Label>CIWS 포탑 지상 사격</CE_Tweaks_EnableCiwsGroundFallback_Label>
+  <CE_Tweaks_EnableCiwsGroundFallback_Tooltip>Vanilla Furniture Expanded - Security 대공 포탑처럼 대공 무기만 있는 CIWS 포탑이 사거리 안에 발사체나 낙하 캡슐이 없는 동안 장전된 탄약으로 적대적인 지상 목표를 사격합니다. 현재 점사가 끝나면 다시 대공 사격으로 돌아갑니다.</CE_Tweaks_EnableCiwsGroundFallback_Tooltip>
+  <CE_Tweaks_CiwsGroundFallbackPlayerOnly_Label>플레이어 세력만</CE_Tweaks_CiwsGroundFallbackPlayerOnly_Label>
+  <CE_Tweaks_CiwsGroundFallbackPlayerOnly_Tooltip>플레이어의 CIWS 포탑만 지상 목표를 사격합니다. 다른 세력의 CIWS 포탑은 발사체와 낙하 캡슐만 사격합니다.</CE_Tweaks_CiwsGroundFallbackPlayerOnly_Tooltip>
+  <CE_Tweaks_CiwsGroundAccuracyPenalty_Label>CIWS 지상 사격 명중 페널티: {PENALTY}</CE_Tweaks_CiwsGroundAccuracyPenalty_Label>
+  <CE_Tweaks_CiwsGroundAccuracyPenalty_Tooltip>CIWS 포탑의 지상 사격은 이 확률로 목표를 빗나가므로 명중률에 나머지 비율이 곱해집니다. 빗나간 탄은 계속 날아가 엄폐물이나 다른 대상에 맞을 수 있습니다.</CE_Tweaks_CiwsGroundAccuracyPenalty_Tooltip>
   <CE_Tweaks_EnableLogging_Label>디버그 기록 활성화</CE_Tweaks_EnableLogging_Label>
   <CE_Tweaks_EnableLogging_Tooltip>폭압과 무한 탄약 이벤트를 콘솔에 기록합니다.</CE_Tweaks_EnableLogging_Tooltip>
 </LanguageData>

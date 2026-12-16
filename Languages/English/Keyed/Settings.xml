@@ -37,6 +37,12 @@
   <CE_Tweaks_AmmoRecipeCostMultiplier_Label>Ammo recipe cost: x{MULTIPLIER}</CE_Tweaks_AmmoRecipeCostMultiplier_Label>
   <CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>Crafting one round takes this many times the ingredients and work of the original recipe's whole batch.</CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>
   <CE_Tweaks_InfiniteAmmo_DebugReloaded>Reloaded {GUNS} guns, {TURRETS} turrets, and {MORTARS} mortars.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
+  <CE_Tweaks_EnableCiwsGroundFallback_Label>CIWS turrets fire at ground targets</CE_Tweaks_EnableCiwsGroundFallback_Label>
+  <CE_Tweaks_EnableCiwsGroundFallback_Tooltip>CIWS turrets that only carry anti-air weapons, such as the Vanilla Furniture Expanded - Security anti-air turret, fire their loaded ammunition at hostile ground targets while no projectile or drop pod is in range. They switch back to anti-air after the current burst.</CE_Tweaks_EnableCiwsGroundFallback_Tooltip>
+  <CE_Tweaks_CiwsGroundFallbackPlayerOnly_Label>Player faction only</CE_Tweaks_CiwsGroundFallbackPlayerOnly_Label>
+  <CE_Tweaks_CiwsGroundFallbackPlayerOnly_Tooltip>Only player CIWS turrets fire at ground targets. Other factions' CIWS turrets only fire at projectiles and drop pods.</CE_Tweaks_CiwsGroundFallbackPlayerOnly_Tooltip>
+  <CE_Tweaks_CiwsGroundAccuracyPenalty_Label>CIWS ground accuracy penalty: {PENALTY}</CE_Tweaks_CiwsGroundAccuracyPenalty_Label>
+  <CE_Tweaks_CiwsGroundAccuracyPenalty_Tooltip>Each ground shot from a CIWS turret misses its target with this chance, so its hit chance is multiplied by the remainder. A missed shot flies on and can still hit cover or other things.</CE_Tweaks_CiwsGroundAccuracyPenalty_Tooltip>
   <CE_Tweaks_EnableLogging_Label>Enable debug logging</CE_Tweaks_EnableLogging_Label>
   <CE_Tweaks_EnableLogging_Tooltip>Log overpressure and infinite ammo events to the console.</CE_Tweaks_EnableLogging_Tooltip>
 </LanguageData>

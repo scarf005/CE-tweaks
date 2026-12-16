@@ -15,8 +15,16 @@ RimWorld 1.7
 - idle colonists automatically reload their weapons after higher-priority work
 - infinite ammo lets guns, turrets, mortars, and Vehicle Framework turrets
   reload without using up ammo
+- anti-air-only CIWS turrets, such as the Vanilla Furniture Expanded - Security
+  anti-air turret, fire their loaded ammunition at hostile ground targets while
+  no projectile or drop pod is in range, and return to anti-air after the
+  current burst
 
-Overpressure and autocannon explosions are disabled by default.
+Overpressure, autocannon explosions, and CIWS ground fire are disabled by
+default and can be enabled independently in Mod Settings. By default only player
+CIWS turrets fire at ground targets, and their ground shots miss their target
+with the ground accuracy penalty chance, 50% by default. Blast propagation and
+idle weapon reloading are enabled by default and can be disabled there.
 
 ## Infinite ammo
 

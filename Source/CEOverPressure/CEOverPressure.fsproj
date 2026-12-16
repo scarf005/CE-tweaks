@@ -26,6 +26,8 @@
     <Compile Include="InfiniteAmmo.fs" />
     <Compile Include="AmmoBalance.fs" />
     <Compile Include="VehicleTurretAmmo.fs" />
+    <Compile Include="CiwsGroundFallbackRules.fs" />
+    <Compile Include="CiwsGroundFallback.fs" />
     <Compile Include="DamageWorkers.fs" />
     <Compile Include="Overpressure.fs" />
   </ItemGroup>
