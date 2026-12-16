@@ -9,6 +9,19 @@
   <CE_Tweaks_EnableBlastPropagation_Tooltip>신체 부위가 파괴되면 남은 폭발 또는 폭압 피해를 연결된 상위 부위로 전달합니다.</CE_Tweaks_EnableBlastPropagation_Tooltip>
   <CE_Tweaks_EnableIdleWeaponReloading_Label>유휴 폰 무기 재장전</CE_Tweaks_EnableIdleWeaponReloading_Label>
   <CE_Tweaks_EnableIdleWeaponReloading_Tooltip>더 높은 우선순위의 작업이 없을 때만 비징집 폰의 무기를 자동으로 재장전합니다. 비활성화하면 자동 무기 재장전 작업을 수행하지 않습니다.</CE_Tweaks_EnableIdleWeaponReloading_Tooltip>
+  <CE_Tweaks_EnableInfiniteAmmo_Label>무한 탄약 활성화</CE_Tweaks_EnableInfiniteAmmo_Label>
+  <CE_Tweaks_EnableInfiniteAmmo_Tooltip>Combat Extended 총기, 포탑, 박격포와 Vehicle Framework 포탑이 아래 설정에 따라 탄약을 소모하지 않고 재장전합니다. 이렇게 채운 탄창을 빼면 실제 탄약에서 장전한 탄만 돌려받습니다.</CE_Tweaks_EnableInfiniteAmmo_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Label>무한 예비 탄약</CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Tooltip>해당 탄약을 한 발이라도 소지하거나 포탑으로 가져오거나 차량 화물에 실어 두면 재장전할 때 탄약을 소모하지 않습니다.</CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Label>무한 기본 탄약</CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Tooltip>무한 예비 탄약과 같지만 기본 탄약은 한 발도 필요 없고, 빈 포탑과 박격포는 기본 탄약으로 즉시 다시 채워집니다. 다른 탄약은 여전히 한 발이 필요합니다.</CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Label>무한 탄창</CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Tooltip>무한 예비 탄약과 같고, 장전한 탄창이 줄어들지 않습니다.</CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Tooltip>
+  <CE_Tweaks_InfiniteAmmoPlayerOnly_Label>플레이어 세력만</CE_Tweaks_InfiniteAmmoPlayerOnly_Label>
+  <CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>플레이어의 폰, 포탑, 차량만 무한 탄약과 수류탄을 사용합니다. 다른 세력은 평소처럼 탄약을 소모합니다.</CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>
+  <CE_Tweaks_EnableInfiniteGrenades_Label>무한 수류탄과 투척 무기</CE_Tweaks_EnableInfiniteGrenades_Label>
+  <CE_Tweaks_EnableInfiniteGrenades_Tooltip>수류탄, 투척 무기, 일회용 무기를 사용해도 사라지지 않습니다.</CE_Tweaks_EnableInfiniteGrenades_Tooltip>
+  <CE_Tweaks_InfiniteAmmo_DebugReloaded>총기 {GUNS}정, 포탑 {TURRETS}기, 박격포 {MORTARS}기를 재장전했습니다.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
   <CE_Tweaks_EnableLogging_Label>디버그 기록 활성화</CE_Tweaks_EnableLogging_Label>
-  <CE_Tweaks_EnableLogging_Tooltip>폭압 이벤트를 콘솔에 기록합니다.</CE_Tweaks_EnableLogging_Tooltip>
+  <CE_Tweaks_EnableLogging_Tooltip>폭압과 무한 탄약 이벤트를 콘솔에 기록합니다.</CE_Tweaks_EnableLogging_Tooltip>
 </LanguageData>

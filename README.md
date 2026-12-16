@@ -13,8 +13,30 @@ RimWorld 1.7
 - blast propagation carries the excess explosion or overpressure damage of a
   destroyed body part to its parent part
 - idle colonists automatically reload their weapons after higher-priority work
+- infinite ammo lets guns, turrets, mortars, and Vehicle Framework turrets
+  reload without using up ammo
 
 Overpressure and autocannon explosions are disabled by default.
+
+## Infinite ammo
+
+**Infinite default ammo** is on by default for the player faction. A gun can
+reload its default ammo without crafting or carrying any. Carry one round of
+another type to reload it repeatedly. Reload time still applies. Change the mode
+or turn off **Infinite ammo** in Mod Settings:
+
+- **Infinite reserve**: reloading uses no ammo while one round of that ammo is
+  carried, brought to the turret, or in the vehicle's cargo
+- **Infinite default ammo**: the default ammo needs no round at all and empty
+  turrets and mortars refill instantly; other ammo types still need one round
+- **Infinite magazine**: like infinite reserve, and loaded magazines never run
+  out (the ammo bar shows ∞)
+
+Unloading a magazine filled this way returns only the rounds that came from real
+ammo. By default only the player faction benefits; grenades and thrown weapons
+stay consumable unless **Infinite grenades** is enabled.
+
+Not compatible with the separate Combat Extended Infinite Ammo mod.
 
 ## Configuration
 

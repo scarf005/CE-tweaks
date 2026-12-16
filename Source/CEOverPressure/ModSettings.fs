@@ -1,5 +1,6 @@
 namespace CEOverPressure
 
+open System.Collections.Generic
 open RimWorld
 open UnityEngine
 open Verse
@@ -11,6 +12,10 @@ type CEOverPressureSettings() =
     member val EnableAutocannonExplosions = false with get, set
     member val EnableBlastPropagation = true with get, set
     member val EnableIdleWeaponReloading = true with get, set
+    member val EnableInfiniteAmmo = true with get, set
+    member val InfiniteAmmoMode = InfiniteAmmoPolicy.defaultMode with get, set
+    member val InfiniteAmmoPlayerOnly = true with get, set
+    member val EnableInfiniteGrenades = false with get, set
     member val EnableLogging = false with get, set
 
     override this.ExposeData() =
@@ -23,40 +28,87 @@ type CEOverPressureSettings() =
         this.EnableAutocannonExplosions <- look ("enableAutocannonExplosions", false) this.EnableAutocannonExplosions
         this.EnableBlastPropagation <- look ("enableBlastPropagation", true) this.EnableBlastPropagation
         this.EnableIdleWeaponReloading <- look ("enableIdleWeaponReloading", true) this.EnableIdleWeaponReloading
+        this.EnableInfiniteAmmo <- look ("enableInfiniteAmmo", true) this.EnableInfiniteAmmo
+        this.InfiniteAmmoMode <- look ("infiniteAmmoMode", InfiniteAmmoPolicy.defaultMode) this.InfiniteAmmoMode
+        this.InfiniteAmmoPlayerOnly <- look ("infiniteAmmoPlayerOnly", true) this.InfiniteAmmoPlayerOnly
+        this.EnableInfiniteGrenades <- look ("enableInfiniteGrenades", false) this.EnableInfiniteGrenades
         this.EnableLogging <- look ("enableLogging", false) this.EnableLogging
 
 type CEOverPressureMod(contents: ModContentPack) as this =
     inherit Mod(contents)
 
+    static let settingsWritten = Event<unit>()
+
+    let mutable scrollPosition = Vector2.zero
+    let mutable contentHeight = 0.0f
+
     do LongEventHandler.ExecuteWhenFinished(fun () -> this.GetSettings<CEOverPressureSettings>() |> ignore)
+
+    /// Raised when the settings window closes, so features can apply settings that change game data.
+    static member internal SettingsWritten = settingsWritten.Publish
 
     override this.SettingsCategory() = "CE_Tweaks_SettingsCategory".Translate().ToString()
 
+    override this.WriteSettings() =
+        base.WriteSettings()
+        settingsWritten.Trigger()
+
     override this.DoSettingsWindowContents(canvas: Rect) =
+        let view = Rect(0.0f, 0.0f, canvas.width - 16.0f, max canvas.height contentHeight)
+        Widgets.BeginScrollView(canvas, &scrollPosition, view)
         let listing = Listing_Standard()
-        listing.Begin(canvas)
+        listing.Begin(view)
 
         let settings = this.GetSettings<CEOverPressureSettings>()
         let changed = ref false
+        let label key = $"CE_Tweaks_{key}_Label".Translate().ToString()
+        let tooltip key = $"CE_Tweaks_{key}_Tooltip".Translate().ToString()
 
         let toggle key (current: bool) (update: bool -> unit) =
             let mutable value = current
-            listing.CheckboxLabeled($"CE_Tweaks_{key}_Label".Translate().ToString(), &value, $"CE_Tweaks_{key}_Tooltip".Translate().ToString())
+            listing.CheckboxLabeled(label key, &value, tooltip key)
 
             if value <> current then
                 update value
                 changed.Value <- true
 
+        let radio key active select =
+            if listing.RadioButton(label key, active, tooltip = tooltip key) && not active then
+                select ()
+                changed.Value <- true
+
+        let indented draw =
+            listing.Indent()
+            listing.ColumnWidth <- listing.ColumnWidth - 12.0f
+            draw ()
+            listing.ColumnWidth <- listing.ColumnWidth + 12.0f
+            listing.Outdent()
+
         toggle "EnableOverpressure" settings.EnableOverpressure (fun value -> settings.EnableOverpressure <- value)
         toggle "EnableAutocannonExplosions" settings.EnableAutocannonExplosions (fun value -> settings.EnableAutocannonExplosions <- value)
         toggle "EnableBlastPropagation" settings.EnableBlastPropagation (fun value -> settings.EnableBlastPropagation <- value)
         toggle "EnableIdleWeaponReloading" settings.EnableIdleWeaponReloading (fun value -> settings.EnableIdleWeaponReloading <- value)
+        toggle "EnableInfiniteAmmo" settings.EnableInfiniteAmmo (fun value -> settings.EnableInfiniteAmmo <- value)
+
+        if settings.EnableInfiniteAmmo then
+            indented (fun () ->
+                for mode in
+                    [| InfiniteAmmoMode.InfiniteReserve
+                       InfiniteAmmoMode.InfiniteDefaultReserve
+                       InfiniteAmmoMode.InfiniteMagazine |] do
+                    radio $"InfiniteAmmoMode_{mode}" (settings.InfiniteAmmoMode = mode) (fun () -> settings.InfiniteAmmoMode <- mode)
+
+                toggle "InfiniteAmmoPlayerOnly" settings.InfiniteAmmoPlayerOnly (fun value -> settings.InfiniteAmmoPlayerOnly <- value)
+                toggle "EnableInfiniteGrenades" settings.EnableInfiniteGrenades (fun value -> settings.EnableInfiniteGrenades <- value))
+
         toggle "EnableLogging" settings.EnableLogging (fun value -> settings.EnableLogging <- value)
 
         if changed.Value then
             settings.Write()
 
+        contentHeight <- listing.CurHeight
         listing.End()
+        Widgets.EndScrollView()
 
 module internal Settings =
     let current () = LoadedModManager.GetMod<CEOverPressureMod>().GetSettings<CEOverPressureSettings>()

@@ -341,3 +341,7 @@ type CEOverPressureBootstrap() =
     static do
         let harmony = Harmony("scarf.CombatExtended.tweaks")
         harmony.PatchAll(typeof<CEOverPressureSettings>.Assembly)
+        VehicleTurretAmmo.patch harmony
+
+        CEOverPressureMod.SettingsWritten.Add(fun () ->
+            InfiniteAmmo.refillBuildings ())

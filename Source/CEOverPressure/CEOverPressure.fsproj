@@ -19,9 +19,12 @@
     <Compile Include="PressureModel.fs" />
     <Compile Include="Utils.fs" />
     <Compile Include="Defs.fs" />
+    <Compile Include="InfiniteAmmoPolicy.fs" />
     <Compile Include="ModSettings.fs" />
     <Compile Include="IdleReloadPriority.fs" />
     <Compile Include="IdleReload.fs" />
+    <Compile Include="InfiniteAmmo.fs" />
+    <Compile Include="VehicleTurretAmmo.fs" />
     <Compile Include="DamageWorkers.fs" />
     <Compile Include="Overpressure.fs" />
   </ItemGroup>
