@@ -10,6 +10,8 @@ RimWorld 1.7
   and internal injuries
 - realistic autocannon explosions add impact-triggered blast effects to selected
   AP-HE ammunition
+- blast propagation carries the excess explosion or overpressure damage of a
+  destroyed body part to its parent part
 
 Overpressure and autocannon explosions are disabled by default.
 

@@ -9,6 +9,7 @@ type CEOverPressureSettings() =
 
     member val EnableOverpressure = false with get, set
     member val EnableAutocannonExplosions = false with get, set
+    member val EnableBlastPropagation = true with get, set
     member val EnableLogging = false with get, set
 
     override this.ExposeData() =
@@ -19,6 +20,7 @@ type CEOverPressureSettings() =
 
         this.EnableOverpressure <- look ("enableOverpressure", false) this.EnableOverpressure
         this.EnableAutocannonExplosions <- look ("enableAutocannonExplosions", false) this.EnableAutocannonExplosions
+        this.EnableBlastPropagation <- look ("enableBlastPropagation", true) this.EnableBlastPropagation
         this.EnableLogging <- look ("enableLogging", false) this.EnableLogging
 
 type CEOverPressureMod(contents: ModContentPack) as this =
@@ -45,6 +47,7 @@ type CEOverPressureMod(contents: ModContentPack) as this =
 
         toggle "EnableOverpressure" settings.EnableOverpressure (fun value -> settings.EnableOverpressure <- value)
         toggle "EnableAutocannonExplosions" settings.EnableAutocannonExplosions (fun value -> settings.EnableAutocannonExplosions <- value)
+        toggle "EnableBlastPropagation" settings.EnableBlastPropagation (fun value -> settings.EnableBlastPropagation <- value)
         toggle "EnableLogging" settings.EnableLogging (fun value -> settings.EnableLogging <- value)
 
         if changed.Value then
