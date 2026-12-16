@@ -2,7 +2,7 @@
 
 Optional gameplay tweaks for
 [Combat Extended](https://github.com/CombatExtended-Continued/CombatExtended) on
-RimWorld 1.6
+RimWorld 1.7
 
 ## Features
 
@@ -11,8 +11,7 @@ RimWorld 1.6
 - realistic autocannon explosions add impact-triggered blast effects to selected
   AP-HE ammunition
 
-Both features are disabled by default and can be enabled independently in Mod
-Settings
+Overpressure and autocannon explosions are disabled by default.
 
 ## Configuration
 
@@ -42,6 +41,10 @@ Generated autocannon ammunition data:
 
 Set `COMBAT_EXTENDED_DIR` if Combat Extended is installed outside the default
 Steam Workshop location
+
+`Source/` targets RimWorld 1.7 and references the local game from
+`RIMWORLD_DIR`. RimWorld 1.7 reference assemblies are not public yet, so the
+release workflow stops before building.
 
 ```sh
 just test
