@@ -21,6 +21,21 @@
   <CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>Only player pawns, turrets, and vehicles get infinite ammo and grenades. Other factions use ammo as usual.</CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>
   <CE_Tweaks_EnableInfiniteGrenades_Label>Infinite grenades and thrown weapons</CE_Tweaks_EnableInfiniteGrenades_Label>
   <CE_Tweaks_EnableInfiniteGrenades_Tooltip>Grenades, thrown weapons, and single-use launchers are not used up when fired.</CE_Tweaks_EnableInfiniteGrenades_Tooltip>
+  <CE_Tweaks_EnableAmmoBalancing_Label>Rebalance ammo</CE_Tweaks_EnableAmmoBalancing_Label>
+  <CE_Tweaks_EnableAmmoBalancing_Tooltip>Ammo recipes make one round at a higher cost, and traders stock a few rounds of fewer ammo types. Changes apply when the settings window closes; traders already present keep their stock.</CE_Tweaks_EnableAmmoBalancing_Tooltip>
+  <CE_Tweaks_LimitAmmoStacks_Label>Limit ammo stacks to one round</CE_Tweaks_LimitAmmoStacks_Label>
+  <CE_Tweaks_LimitAmmoStacks_Tooltip>Ammo stacks hold one round. Starting items and player pawns' ammo are cut to one round per type, and pawns of other factions drop one round per ammo type on each map. Larger existing stacks shrink to one round the next time they spawn, such as on load.</CE_Tweaks_LimitAmmoStacks_Tooltip>
+  <CE_Tweaks_AmmoStackGraphic_Label>Smallest ammo graphic</CE_Tweaks_AmmoStackGraphic_Label>
+  <CE_Tweaks_AmmoStackGraphic_Tooltip>The smallest stack graphic drawn for one-round ammo stacks.</CE_Tweaks_AmmoStackGraphic_Tooltip>
+  <CE_Tweaks_AmmoStackGraphic_SingleRound_Label>Single round</CE_Tweaks_AmmoStackGraphic_SingleRound_Label>
+  <CE_Tweaks_AmmoStackGraphic_Magazine_Label>Magazine</CE_Tweaks_AmmoStackGraphic_Magazine_Label>
+  <CE_Tweaks_AmmoStackGraphic_FullBox_Label>Full box</CE_Tweaks_AmmoStackGraphic_FullBox_Label>
+  <CE_Tweaks_RecoverableAmmo_KeepStackLimit_Label>Recoverable ammo keeps its stack limit</CE_Tweaks_RecoverableAmmo_KeepStackLimit_Label>
+  <CE_Tweaks_RecoverableAmmo_KeepStackLimit_Tooltip>Ammo that projectiles leave behind, such as arrows, keeps its normal stack limit and can still be recovered.</CE_Tweaks_RecoverableAmmo_KeepStackLimit_Tooltip>
+  <CE_Tweaks_RecoverableAmmo_DisableRecovery_Label>Disable ammo recovery</CE_Tweaks_RecoverableAmmo_DisableRecovery_Label>
+  <CE_Tweaks_RecoverableAmmo_DisableRecovery_Tooltip>Projectiles leave no recoverable ammo behind, including other factions' arrows and bolts, and all ammo is limited to one round.</CE_Tweaks_RecoverableAmmo_DisableRecovery_Tooltip>
+  <CE_Tweaks_AmmoRecipeCostMultiplier_Label>Ammo recipe cost: x{MULTIPLIER}</CE_Tweaks_AmmoRecipeCostMultiplier_Label>
+  <CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>Crafting one round takes this many times the ingredients and work of the original recipe's whole batch.</CE_Tweaks_AmmoRecipeCostMultiplier_Tooltip>
   <CE_Tweaks_InfiniteAmmo_DebugReloaded>Reloaded {GUNS} guns, {TURRETS} turrets, and {MORTARS} mortars.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
   <CE_Tweaks_EnableLogging_Label>Enable debug logging</CE_Tweaks_EnableLogging_Label>
   <CE_Tweaks_EnableLogging_Tooltip>Log overpressure and infinite ammo events to the console.</CE_Tweaks_EnableLogging_Tooltip>

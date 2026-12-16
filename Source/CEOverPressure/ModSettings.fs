@@ -16,7 +16,17 @@ type CEOverPressureSettings() =
     member val InfiniteAmmoMode = InfiniteAmmoPolicy.defaultMode with get, set
     member val InfiniteAmmoPlayerOnly = true with get, set
     member val EnableInfiniteGrenades = false with get, set
+    member val EnableAmmoBalancing = false with get, set
+    member val LimitAmmoStacks = true with get, set
+    member val AmmoStackGraphic = AmmoStackGraphic.Magazine with get, set
+    member val RecoverableAmmoHandling = RecoverableAmmoHandling.KeepStackLimit with get, set
+    member val AmmoRecipeCostMultiplier = 5.0f with get, set
     member val EnableLogging = false with get, set
+
+    /// Ammo balancing is part of the infinite ammo feature, so the master toggle gates it.
+    member this.AmmoBalancingActive = this.EnableInfiniteAmmo && this.EnableAmmoBalancing
+
+    member this.AmmoStackLimitActive = this.AmmoBalancingActive && this.LimitAmmoStacks
 
     override this.ExposeData() =
         let look (key, fallback) value =
@@ -32,6 +42,11 @@ type CEOverPressureSettings() =
         this.InfiniteAmmoMode <- look ("infiniteAmmoMode", InfiniteAmmoPolicy.defaultMode) this.InfiniteAmmoMode
         this.InfiniteAmmoPlayerOnly <- look ("infiniteAmmoPlayerOnly", true) this.InfiniteAmmoPlayerOnly
         this.EnableInfiniteGrenades <- look ("enableInfiniteGrenades", false) this.EnableInfiniteGrenades
+        this.EnableAmmoBalancing <- look ("enableAmmoBalancing", false) this.EnableAmmoBalancing
+        this.LimitAmmoStacks <- look ("limitAmmoStacks", true) this.LimitAmmoStacks
+        this.AmmoStackGraphic <- look ("ammoStackGraphic", AmmoStackGraphic.Magazine) this.AmmoStackGraphic
+        this.RecoverableAmmoHandling <- look ("recoverableAmmoHandling", RecoverableAmmoHandling.KeepStackLimit) this.RecoverableAmmoHandling
+        this.AmmoRecipeCostMultiplier <- look ("ammoRecipeCostMultiplier", 5.0f) this.AmmoRecipeCostMultiplier
         this.EnableLogging <- look ("enableLogging", false) this.EnableLogging
 
 type CEOverPressureMod(contents: ModContentPack) as this =
@@ -99,8 +114,59 @@ type CEOverPressureMod(contents: ModContentPack) as this =
                     radio $"InfiniteAmmoMode_{mode}" (settings.InfiniteAmmoMode = mode) (fun () -> settings.InfiniteAmmoMode <- mode)
 
                 toggle "InfiniteAmmoPlayerOnly" settings.InfiniteAmmoPlayerOnly (fun value -> settings.InfiniteAmmoPlayerOnly <- value)
-                toggle "EnableInfiniteGrenades" settings.EnableInfiniteGrenades (fun value -> settings.EnableInfiniteGrenades <- value))
+                toggle "EnableInfiniteGrenades" settings.EnableInfiniteGrenades (fun value -> settings.EnableInfiniteGrenades <- value)
+                toggle "EnableAmmoBalancing" settings.EnableAmmoBalancing (fun value -> settings.EnableAmmoBalancing <- value)
 
+                if settings.EnableAmmoBalancing then
+                    indented (fun () ->
+                        toggle "LimitAmmoStacks" settings.LimitAmmoStacks (fun value -> settings.LimitAmmoStacks <- value)
+
+                        if settings.LimitAmmoStacks then
+                            let graphicLabel (graphic: AmmoStackGraphic) = label $"AmmoStackGraphic_{graphic}"
+
+                            if
+                                listing.ButtonTextLabeled(
+                                    label "AmmoStackGraphic",
+                                    graphicLabel settings.AmmoStackGraphic,
+                                    tooltip = tooltip "AmmoStackGraphic"
+                                )
+                            then
+                                let options =
+                                    [| AmmoStackGraphic.SingleRound
+                                       AmmoStackGraphic.Magazine
+                                       AmmoStackGraphic.FullBox |]
+                                    |> Array.map (fun graphic ->
+                                        FloatMenuOption(
+                                            graphicLabel graphic,
+                                            fun () ->
+                                                settings.AmmoStackGraphic <- graphic
+                                                settings.Write()
+                                        ))
+
+                                Find.WindowStack.Add(FloatMenu(List<FloatMenuOption>(options)))
+
+                            for handling in
+                                [| RecoverableAmmoHandling.KeepStackLimit
+                                   RecoverableAmmoHandling.DisableRecovery |] do
+                                radio $"RecoverableAmmo_{handling}" (settings.RecoverableAmmoHandling = handling) (fun () ->
+                                    settings.RecoverableAmmoHandling <- handling)
+
+                        let multiplier =
+                            listing.SliderLabeled(
+                                "CE_Tweaks_AmmoRecipeCostMultiplier_Label"
+                                    .Translate($"%.1f{settings.AmmoRecipeCostMultiplier}".Named("MULTIPLIER"))
+                                    .ToString(),
+                                settings.AmmoRecipeCostMultiplier,
+                                1.0f,
+                                20.0f,
+                                tooltip = tooltip "AmmoRecipeCostMultiplier"
+                            )
+
+                        let rounded = Mathf.Round(multiplier * 10.0f) / 10.0f
+
+                        if rounded <> settings.AmmoRecipeCostMultiplier then
+                            settings.AmmoRecipeCostMultiplier <- rounded
+                            changed.Value <- true))
         toggle "EnableLogging" settings.EnableLogging (fun value -> settings.EnableLogging <- value)
 
         if changed.Value then

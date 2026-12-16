@@ -36,6 +36,13 @@ Unloading a magazine filled this way returns only the rounds that came from real
 ammo. By default only the player faction benefits; grenades and thrown weapons
 stay consumable unless **Infinite grenades** is enabled.
 
+**Rebalance ammo** makes ammo a one-round token: recipes craft one round at a
+configurable cost multiplier, traders stock a few rounds, ammo stacks hold one
+round, and other factions drop one round per ammo type on each map. Larger
+stacks in an existing save shrink to one round when it is next loaded. Arrows
+and other recoverable ammo either keep their stack limit or stop being
+recoverable. Changes apply when the Mod Settings window closes.
+
 Not compatible with the separate Combat Extended Infinite Ammo mod.
 
 ## Configuration
