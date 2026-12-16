@@ -9,6 +9,19 @@
   <CE_Tweaks_EnableBlastPropagation_Tooltip>Carry excess explosion or overpressure damage to the connected parent part when a body part is destroyed.</CE_Tweaks_EnableBlastPropagation_Tooltip>
   <CE_Tweaks_EnableIdleWeaponReloading_Label>Reload idle pawns' weapons</CE_Tweaks_EnableIdleWeaponReloading_Label>
   <CE_Tweaks_EnableIdleWeaponReloading_Tooltip>Automatically reload undrafted pawns' weapons only after all higher-priority work is unavailable. Disabling this prevents automatic weapon reload jobs.</CE_Tweaks_EnableIdleWeaponReloading_Tooltip>
+  <CE_Tweaks_EnableInfiniteAmmo_Label>Enable infinite ammo</CE_Tweaks_EnableInfiniteAmmo_Label>
+  <CE_Tweaks_EnableInfiniteAmmo_Tooltip>Combat Extended guns, turrets, mortars, and Vehicle Framework turrets reload without consuming ammo, as set below. Unloading a magazine filled this way returns only the rounds that came from real ammo.</CE_Tweaks_EnableInfiniteAmmo_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Label>Infinite reserve</CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Tooltip>Reloading consumes no ammo once one round of that ammo is carried, brought to the turret, or in the vehicle's cargo.</CE_Tweaks_InfiniteAmmoMode_InfiniteReserve_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Label>Infinite default ammo</CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Tooltip>Like infinite reserve, but the default ammo needs no round at all, and empty turrets and mortars refill with it instantly. Other ammo types still need one round.</CE_Tweaks_InfiniteAmmoMode_InfiniteDefaultReserve_Tooltip>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Label>Infinite magazine</CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Label>
+  <CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Tooltip>Like infinite reserve, and a loaded magazine never runs out.</CE_Tweaks_InfiniteAmmoMode_InfiniteMagazine_Tooltip>
+  <CE_Tweaks_InfiniteAmmoPlayerOnly_Label>Player faction only</CE_Tweaks_InfiniteAmmoPlayerOnly_Label>
+  <CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>Only player pawns, turrets, and vehicles get infinite ammo and grenades. Other factions use ammo as usual.</CE_Tweaks_InfiniteAmmoPlayerOnly_Tooltip>
+  <CE_Tweaks_EnableInfiniteGrenades_Label>Infinite grenades and thrown weapons</CE_Tweaks_EnableInfiniteGrenades_Label>
+  <CE_Tweaks_EnableInfiniteGrenades_Tooltip>Grenades, thrown weapons, and single-use launchers are not used up when fired.</CE_Tweaks_EnableInfiniteGrenades_Tooltip>
+  <CE_Tweaks_InfiniteAmmo_DebugReloaded>Reloaded {GUNS} guns, {TURRETS} turrets, and {MORTARS} mortars.</CE_Tweaks_InfiniteAmmo_DebugReloaded>
   <CE_Tweaks_EnableLogging_Label>Enable debug logging</CE_Tweaks_EnableLogging_Label>
-  <CE_Tweaks_EnableLogging_Tooltip>Log overpressure events to the console.</CE_Tweaks_EnableLogging_Tooltip>
+  <CE_Tweaks_EnableLogging_Tooltip>Log overpressure and infinite ammo events to the console.</CE_Tweaks_EnableLogging_Tooltip>
 </LanguageData>

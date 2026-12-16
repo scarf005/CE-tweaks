@@ -4,9 +4,10 @@ export COMBAT_EXTENDED_DIR := env("COMBAT_EXTENDED_DIR", "/media/scarf/@steam/St
 
 mod_directory := "CE-tweaks"
 
-# Run overpressure and generator tests
+# Run overpressure, infinite ammo, and generator tests
 test:
     mise exec dotnet@10.0.301 -- dotnet fsi Tests/PressureModelTests.fsx
+    mise exec dotnet@10.0.301 -- dotnet fsi Tests/InfiniteAmmoPolicyTests.fsx
     deno test --allow-read scripts
 
 # Benchmark prepared pressure evaluation against the previous per-pawn calculation

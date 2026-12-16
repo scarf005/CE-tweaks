@@ -31,5 +31,8 @@
     <li>scarf.fsharp.core</li>
     <li>CETeam.CombatExtended</li>
   </loadAfter>
-  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions, blast propagation, and idle weapon reloading.</description>
+  <incompatibleWith>
+    <li>Stoneman.CombatExtendedInfiniteAmmo</li>
+  </incompatibleWith>
+  <description>Optional Combat Extended tweaks: blast overpressure, realistic autocannon explosions, blast propagation, and idle weapon reloading, plus infinite ammo.</description>
 </ModMetaData>
